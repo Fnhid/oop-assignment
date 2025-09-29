@@ -13,7 +13,7 @@
 #include <string>
 #include <vector>
 #include <memory>
-#include "GlobalType.h"
+#include "../../GlobalType.h"
 
 
 class Recipe; // avoid circular reference
