@@ -35,9 +35,10 @@ public:
   std::shared_ptr<Date> selectDate(const std::string& dateString);
   std::shared_ptr<Date> selectDate();
 
+
+  ReturnCode generateGroceryItemsList() const;
   std::vector<std::string> generateGroceryList() const;
 
-  ReturnCode generateGroceryList() const;
 
   void displayPlan() const;
   void displayDateList() const;
@@ -50,6 +51,8 @@ public:
   std::vector<std::string> getAllDates() const;
 
   ReturnCode reviewExistingPlan();
+
+  void printWeeklyMenu() const;
 
 };
 

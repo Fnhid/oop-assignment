@@ -21,8 +21,8 @@
 class Meal; // avoid circular reference, .cpp file will include "Meal.h"
 
 class Recipe {
-  int serving;
-  std::weak_ptr<Meal> observerMeal;
+  int baseServing; // it store recipes base serving and when scaled by number of people
+  std::vector<std::weak_ptr<Meal>> observerMeals;
   std::string recipeName; // each recipe have a unique name
   std::vector<std::string> ingredients;
   std::vector<std::string> instructions;
@@ -36,10 +36,13 @@ public:
   Recipe(std::string name, int serving, std::vector<std::string> ingredients,
          std::vector<unsigned char> imageData);
 
+  std::vector<std::string> getScaledIngredients(int targetServings) const;
+  std::vector<std::string> getScaledInstructions(int targetServings) const;
 
 
-  ReturnCode linkMeal(std::weak_ptr<Meal> meal);
-  ReturnCode unlinkMeal();
+  ReturnCode addMeal(std::weak_ptr<Meal> meal);
+  ReturnCode removeMeal(std::weak_ptr<Meal> meal);
+  ReturnCode removeMeal(const std::string& mealName);
 
   ReturnCode editIngredients(const std::vector<std::string>& newIngredients);
   ReturnCode editIngredients(int serving);
@@ -54,6 +57,10 @@ public:
   void printRecipe() const;
   void displayInteractive();
   void annotateRecipe(const std::string& annotation);
+
+  const std::string& getRecipeName() const;
+  int getBaseServing() const;
+  void setBaseServing(int serving);
 
   ~Recipe(); // notice Meal that this recipe is deleted
 };

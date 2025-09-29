@@ -12,19 +12,19 @@
 #include <memory>
 #include "Meal.h"
 
-class Date
-{
-    int year;
-    int month;
-    int day;
+class Date {
+  int year;
+  int month;
+  int day;
 
-    std::vector<std::unique_ptr<Meal>> meals;
-    std::vector<std::string> annotations;
+  std::vector<std::unique_ptr<Meal>> meals;
+  std::vector<std::string> annotations;
 
 public:
-    Date(int year, int month, int day): year(year), month(month), day(day) {}
+  Date(int year, int month, int day);
 
-    void displayAndEdit();
+  void printDayMenu() const;
+  void printMealPlans() const;
 
 };
 
