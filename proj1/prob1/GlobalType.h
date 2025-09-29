@@ -8,14 +8,6 @@ enum class ManagerOptions {
   RecipeDatabaseManager
 };
 
-enum class RecipeOptions {
-  Name,
-  Description,
-  Recipe,
-  Image
-};
-
-
 // Manager have duty to maintain what it manages
 // When manager edit something, It should know if editing have done correctly,
 // So I defined ReturnCode so that manager class know edit status
