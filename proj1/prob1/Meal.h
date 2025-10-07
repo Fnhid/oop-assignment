@@ -28,8 +28,7 @@ public:
   void removeRecipe(std::shared_ptr<Recipe> recipe);
   void removeRecipe(const std::string& recipeName);
 
-  void displayMeal();
-  void printMealInformation() const;
+  void print() const;
 
   std::string& getName();
   std::vector<std::string> getGroceryItems(int servings) const;

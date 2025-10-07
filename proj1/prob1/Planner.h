@@ -20,7 +20,7 @@ class Date;
 
 class Planner {
   std::string planName;
-  std::map<std::string, std::shared_ptr<Date>> planDates;
+  std::map<std::string, std::unique_ptr<Date>> planDates;
   std::vector<std::string> dateKeys;
 
 public:
@@ -40,8 +40,8 @@ public:
   std::vector<std::string> generateGroceryList() const;
 
 
-  void displayPlan() const;
-  void displayDateList() const;
+  void printPlan() const;
+  void printDateList() const;
 
   const std::string& getPlanName() const;
   size_t getDateCount() const;

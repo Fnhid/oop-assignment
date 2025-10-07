@@ -53,9 +53,8 @@ public:
   ReturnCode addIngredient(const std::string& ingredient);
   ReturnCode addInstruction(const std::string& instruction);
 
-  void displayRecipe() const;
   void printRecipe() const;
-  void displayInteractive();
+  void printInteractive();
   void annotateRecipe(const std::string& annotation);
 
   const std::string& getRecipeName() const;

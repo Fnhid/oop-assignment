@@ -7,6 +7,8 @@
 // permit the user to edit or annotate an existing recipe
 // permit the user to add a new recipe
 
+
+
 #ifndef DATABASE_H
 #define DATABASE_H
 
@@ -14,7 +16,6 @@
 #include <vector>
 #include <memory>
 #include "GlobalType.h"
-
 
 class Recipe; // avoid circular reference
 
@@ -27,8 +28,8 @@ public:
   std::shared_ptr<Recipe> searchRecipe();
 
   // display every recipe stored in vector
-  void display() const;
-  void display(std::string name) const;
+  void print() const;
+  void print(std::string name) const;
 
   // in 'noargs method' case,
   // it will show every recipe name so that user can choose which recipe to handle

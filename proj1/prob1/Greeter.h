@@ -20,8 +20,8 @@ class Planner;
 class Database;
 
 class Greeter {
-  std::shared_ptr<Database> database;
-  std::shared_ptr<Planner> planner;
+  std::unique_ptr<Database> database;
+  std::unique_ptr<Planner> planner;
 
 
   // Greeter.iikhMain() calls this methods itself
