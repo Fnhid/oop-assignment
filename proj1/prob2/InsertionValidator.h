@@ -7,12 +7,13 @@
 
 #include <string>
 #include <vector>
+#include <iostream>
 
 
 class InsertionValidator {
 public:
   virtual ~InsertionValidator() = default;
-  static bool validate(const std::vector<std::string>& line) const;
+  static bool validate(const std::vector<std::string>& line);
 };
 
 

@@ -6,7 +6,7 @@
 #define A_H
 #include <iostream>
 #include <fstream>
-#include "StudentDB.h"
+#include "StudentManager.h"
 int main(int argc, char** argv);
 void menu();
 

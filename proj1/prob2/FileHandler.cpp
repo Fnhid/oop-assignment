@@ -7,7 +7,7 @@
 #include <sstream>
 
 FileHandler::FileHandler(const std::string& filename)
-  : filename(filename), oFile(filename, std::ios::out) {
+  : filename(filename), oFile(filename, std::ios::app) {
   if (!oFile.is_open()) {
     throw std::runtime_error("failed to open file");
   }
@@ -21,7 +21,7 @@ FileHandler::~FileHandler() {
 
 }
 
-void FileHandler::write(const std::vector<std::string> data) {
+void FileHandler::write(std::vector<std::string> data) {
   if (!oFile.is_open()) {
     throw std::runtime_error("file is not opened!");
   }

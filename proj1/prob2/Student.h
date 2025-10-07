@@ -10,26 +10,26 @@
 
 
 class Student : public InsertionValidator {
-  const std::string name;
-  const std::string studentId;
-  const std::string admissionYear;
-  const std::string birthYear;
-  const std::string tel;
-  const std::string departmentName;
-  Student(const std::vector<std::string>& fileLineInfo);
-  Student(const std::string& name, const std::string& studentId, const std::string& admissionYear,
-          const std::string& birthYear, const std::string& departmentName, const std::string& tel);
+  std::string name;
+  std::string studentId;
+  std::string admissionYear;
+  std::string birthYear;
+  std::string tel;
+  std::string departmentName;
+  explicit Student(const std::vector<std::string>& fileLineInfo);
+  Student(std::string& name, std::string& studentId, std::string& admissionYear,
+          std::string& birthYear, std::string& departmentName, std::string& tel);
 
 
 public:
   static Student create(const std::vector<std::string>& fileLineInfo);
 
-  const std::string& getName() const;
-  const std::string& getStudentId() const;
-  const std::string& getAdmissionYear() const;
-  const std::string& getBirthYear() const;
-  const std::string& getTel() const;
-  const std::string& getDepartmentName() const;
+  [[ nodiscard ]] const std::string& getName() const;
+  [[ nodiscard ]] const std::string& getStudentId() const;
+  [[ nodiscard ]] const std::string& getAdmissionYear() const;
+  [[ nodiscard ]] const std::string& getBirthYear() const;
+  [[ nodiscard ]] const std::string& getTel() const;
+  [[ nodiscard ]] const std::string& getDepartmentName() const;
 
 };
 #endif //STUDENT_H

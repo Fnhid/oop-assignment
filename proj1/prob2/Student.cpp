@@ -15,8 +15,8 @@ Student::Student(const std::vector<std::string>& fileLineInfo)
     tel(fileLineInfo[4]),
     departmentName(fileLineInfo[5]) {}
 
-Student::Student(const std::string& name, const std::string& studentId, const std::string& admissionYear,
-                 const std::string& birthYear, const std::string& departmentName, const std::string& tel)
+Student::Student(std::string& name, std::string& studentId, std::string& admissionYear,
+std::string& birthYear, std::string& departmentName, std::string& tel)
   : name(name),
     studentId(studentId),
     admissionYear(admissionYear),

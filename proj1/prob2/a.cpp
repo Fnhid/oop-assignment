@@ -3,13 +3,15 @@
 //
 #include "a.h"
 
+#include <limits>
+
 #include "FileHandler.h"
 #include "StudentManager.h"
 
 
 int main(int argc, char** argv) {
   if (argc != 2) {
-    std::cout << "usage: a.exe "<< std::endl;
+    std::cout << "usage: ./Prob2 [FileName] "<< std::endl;
     return 1;
   }
 
@@ -18,45 +20,38 @@ int main(int argc, char** argv) {
 
   StudentManager sManager(f.load());
 
-  int select;
-  while (1) {
+  int sel;
+  while (true) {
     menu();
-    std::cin >> select;
-    switch (select) {
+    std::cin >> sel;
+    if (std::cin.fail() || sel < 1 || sel > 4) {
+      std::cout << "Invalid input. Please enter a number between 1 and 4.\n";
+      continue;
+    }
+    switch (sel) {
       case 1:
-        sManager.insert();
+        sManager.insert(f);
         break;
       case 2:
-
+        sManager.search();
         break;
       case 3:
-
+        sManager.sort();
         break;
-
       case 4:
         return 0;
-
       default:
-
+        std::cout << "Invalid option. Please try again." << std::endl;
     }
   }
 
 }
 
 void menu() {
-  // std::cout << "- Search -\n";
-  // std::cout << "1. Search by name\n";
-  // std::cout << "2. Search by student ID (10 digits)\n";
-  // std::cout << "3. Search by admission year (4 digits)\n";
-  // std::cout << "4. Search by birth year\n";
-  // std::cout << "5. Search by department name\n";
-  // std::cout << "6. List All\n";
-  // std::cout << "> " << std::endl;
   std::cout << "1. Insertion\n";
   std::cout << "2. Search\n";
   std::cout << "3. Sorting Option\n";
   std::cout << "4. Exit\n";
-  std::cout << "> " << std::endl;
-
+  std::cout << "> ";
 }
 

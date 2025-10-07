@@ -17,13 +17,13 @@ StudentManager::StudentManager(std::vector<std::vector<std::string>> fileInfo) {
 
 }
 
-void StudentManager::insert(FileHandler f) {
+void StudentManager::insert(FileHandler& f) {
   std::vector<std::string> tmpInfo(6);
   std::cout << "Name ? ";
   std::cin >> tmpInfo[0];
   std::cout << "Student ID (10 digits) ? ";
   std::cin >> tmpInfo[1];
-  tmpInfo[2] = tmpInfo[1].substr(0, 3);
+  tmpInfo[2] = tmpInfo[1].substr(0, 4);
   std::cout << "Birth Year (4 digits) ?";
   std::cin >> tmpInfo[3];
   std::cout << "Department ? ";
@@ -34,7 +34,6 @@ void StudentManager::insert(FileHandler f) {
     students.push_back(Student::create(tmpInfo));
     f.write(tmpInfo);
   } else {
-    std::cout << "invalid value";
   }
 }
 
@@ -44,8 +43,8 @@ void StudentManager::search() const {
   std::cout << "- Search -\n";
   std::cout << "1. Search by name\n";
   std::cout << "2. Search by student ID (10 digits)\n";
-  std::cout << "3. Search by admission year (4 digits)\n";
-  std::cout << "4. Search by birth year (4 digits)\n";
+  std::cout << "3. Search by admission year (4 digits, exactly)\n";
+  std::cout << "4. Search by birth year (4 digits, exactly)\n";
   std::cout << "5. Search by department name\n";
   std::cout << "6. List All\n\n";
   std::cout << "> ";
@@ -54,6 +53,11 @@ void StudentManager::search() const {
 
   std::string key;
   std::vector<std::reference_wrapper<const Student>> results;
+  if (std::cin.fail() || sel < 1 || sel > 6) {
+    std::cout << "Invalid input. Please enter a number between 1 and 6.\n";
+    return;
+  }
+
   switch (sel) {
     case 1:
       std::cout << "name keyword? ";
@@ -101,21 +105,28 @@ void StudentManager::search() const {
       std::cout << "department name keyword? ";
       std::cin >> key;
       for (const auto& s : students) {
-        if (s.getDepartmentName() == key) {
+        if (s.getStudentId().find(key) != std::string::npos) {
           results.push_back(std::cref(s));
         }
       }
     break;
     case 6:
-      std::cout << "name keyword? ";
-      std::cin >> key;
-      for (const auto& s : students) {
-        if (s.getName() == key) {
-          results.push_back(std::cref(s));
-        }
-      }
+      for (const auto& s : students)
+        results.push_back(std::cref(s));
       break;
     default:
+      break;
+  }
+  std::cout << "Name\tStudentID\tDept\tBirth Year\tTel\n";
+  for (const auto& s : results) {
+    const Student& student = s.get();
+    std::cout
+      << student.getName() << '\t'
+      << student.getStudentId() << '\t'
+      << student.getDepartmentName() << '\t'
+      << student.getBirthYear() << '\t'
+      << student.getTel()
+      << std::endl;
   }
 }
 
@@ -128,7 +139,10 @@ void StudentManager::sort() {
 
   int sel;
   std::cin >> sel;
-
+  if (std::cin.fail() || sel < 1 || sel > 4) {
+    std::cout << "Invalid input. Please enter a number between 1 and 4.\n";
+    return;
+  }
   switch (sel) {
     case 1:
       std::sort(students.begin(), students.end(),

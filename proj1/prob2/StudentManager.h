@@ -8,7 +8,7 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include "Student.h";
+#include "Student.h"
 #include "InsertionValidator.h"
 #include "FileHandler.h"
 class StudentManager : public InsertionValidator {
@@ -16,7 +16,7 @@ class StudentManager : public InsertionValidator {
 
 public:
   StudentManager(std::vector<std::vector<std::string>> fileInfo);
-  void insert(FileHandler f);
+  void insert(FileHandler& f);
   void search() const;
   void sort();
 

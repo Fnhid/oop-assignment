@@ -10,17 +10,14 @@
 #include <vector>
 
 class FileHandler {
-private:
   std::ofstream oFile;
   const std::string filename;
 
 public:
   FileHandler(const std::string& filename);
-
-
   ~FileHandler();
 
-  void write(const std::vector<std::string> data);
+  void write(std::vector<std::string> data);
   std::vector<std::vector<std::string>> load() const;
 };
 
