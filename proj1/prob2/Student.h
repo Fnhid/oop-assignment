@@ -5,7 +5,6 @@
 #ifndef STUDENT_H
 #define STUDENT_H
 #include <string>
-#include <stdexcept>
 #include "InsertionValidator.h"
 
 
@@ -17,8 +16,6 @@ class Student : public InsertionValidator {
   std::string tel;
   std::string departmentName;
   explicit Student(const std::vector<std::string>& fileLineInfo);
-  Student(std::string& name, std::string& studentId, std::string& admissionYear,
-          std::string& birthYear, std::string& departmentName, std::string& tel);
 
 
 public:

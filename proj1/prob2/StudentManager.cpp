@@ -4,17 +4,20 @@
 
 #include "StudentManager.h"
 
+#include <iomanip>
+
 #include "FileHandler.h"
 
-StudentManager::StudentManager(std::vector<std::vector<std::string>> fileInfo) {
+StudentManager::StudentManager(const std::vector<std::vector<std::string>>& fileInfo) : currentSortMode(SortMode::ByName) {
   for (const auto& lineInfo : fileInfo) {
     if (validate(lineInfo) == false) {
       throw std::invalid_argument("Invalid file information");
     }
 
     students.push_back(Student::create(lineInfo));
-  }
 
+  }
+  sort();
 }
 
 void StudentManager::insert(FileHandler& f) {
@@ -27,12 +30,14 @@ void StudentManager::insert(FileHandler& f) {
   std::cout << "Birth Year (4 digits) ?";
   std::cin >> tmpInfo[3];
   std::cout << "Department ? ";
-  std::cin >> tmpInfo[4];
+  std::cin.ignore();
+  std::getline(std::cin, tmpInfo[4]);
   std::cout << "Tel ? ";
   std::cin >> tmpInfo[5];
   if (validate(tmpInfo) == true) {
     students.push_back(Student::create(tmpInfo));
     f.write(tmpInfo);
+    sort();
   } else {
   }
 }
@@ -99,13 +104,13 @@ void StudentManager::search() const {
         }
       }
 
-
     break;
     case 5:
-      std::cout << "department name keyword? ";
-      std::cin >> key;
+      std::cout << "departmnet name keyword? ";
+      std::cin.ignore();
+      std::getline(std::cin, key);
       for (const auto& s : students) {
-        if (s.getStudentId().find(key) != std::string::npos) {
+        if (s.getDepartmentName().find(key) != std::string::npos) {
           results.push_back(std::cref(s));
         }
       }
@@ -117,20 +122,41 @@ void StudentManager::search() const {
     default:
       break;
   }
-  std::cout << "Name\tStudentID\tDept\tBirth Year\tTel\n";
-  for (const auto& s : results) {
-    const Student& student = s.get();
-    std::cout
-      << student.getName() << '\t'
-      << student.getStudentId() << '\t'
-      << student.getDepartmentName() << '\t'
-      << student.getBirthYear() << '\t'
-      << student.getTel()
-      << std::endl;
+  constexpr int nameWidth = 15;
+  constexpr int idWidth = 10;
+  constexpr int deptWidth = 23;
+  constexpr int birthWidth = 5;
+  constexpr int telWidth = 12;
+
+  std::cout << std::left
+              << std::setw(nameWidth)  << "Name"
+              << " "
+              << std::setw(idWidth)    << "StudentID"
+              << " "
+              << std::setw(deptWidth)  << "Dept"
+              << " "
+              << std::setw(birthWidth) << "Birth"
+              << " "
+              << std::setw(telWidth)   << "Tel"
+              << std::endl;
+
+  for (const auto& sRef : results) {
+    const Student &s = sRef.get();
+    std::cout << std::left
+              << std::setw(nameWidth)  << s.getName()
+              << " "
+              << std::setw(idWidth)    << s.getStudentId()
+              << " "
+              << std::setw(deptWidth)  << s.getDepartmentName()
+              << " "
+              << std::setw(birthWidth) << s.getBirthYear()
+              << " "
+              << std::setw(telWidth)   << s.getTel()
+              << std::endl;
   }
 }
 
-void StudentManager::sort() {
+void StudentManager::setSortMode() {
   std::cout << "- Sorting Option\n";
   std::cout << "1. Sort by Name\n";
   std::cout << "2. Sort by Student ID\n";
@@ -143,20 +169,27 @@ void StudentManager::sort() {
     std::cout << "Invalid input. Please enter a number between 1 and 4.\n";
     return;
   }
-  switch (sel) {
-    case 1:
+  currentSortMode = static_cast<SortMode>(sel);
+  sort();
+}
+
+
+void StudentManager::sort() {
+
+  switch (currentSortMode) {
+    case SortMode::ByName:
       std::sort(students.begin(), students.end(),
                 [](const Student& a, const Student& b) { return a.getName() < b.getName(); });
       break;
-    case 2:
+    case SortMode::ByStudentId:
       std::sort(students.begin(), students.end(),
                 [](const Student& a, const Student& b) { return a.getStudentId() < b.getStudentId(); });
       break;
-    case 3:
+    case SortMode::ByBirthYear:
       std::sort(students.begin(), students.end(),
                 [](const Student& a, const Student& b) { return a.getBirthYear() < b.getBirthYear(); });
       break;
-    case 4:
+    case SortMode::ByDept:
       std::sort(students.begin(), students.end(),
                 [](const Student& a, const Student& b) { return a.getDepartmentName() < b.getDepartmentName(); });
       break;

@@ -36,7 +36,7 @@ int main(int argc, char** argv) {
         sManager.search();
         break;
       case 3:
-        sManager.sort();
+        sManager.setSortMode();
         break;
       case 4:
         return 0;
@@ -48,7 +48,7 @@ int main(int argc, char** argv) {
 }
 
 void menu() {
-  std::cout << "1. Insertion\n";
+  std::cout << "1. Insert\n";
   std::cout << "2. Search\n";
   std::cout << "3. Sorting Option\n";
   std::cout << "4. Exit\n";

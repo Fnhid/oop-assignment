@@ -12,22 +12,13 @@ Student::Student(const std::vector<std::string>& fileLineInfo)
     studentId(fileLineInfo[1]),
     admissionYear(fileLineInfo[2]),
     birthYear(fileLineInfo[3]),
-    tel(fileLineInfo[4]),
-    departmentName(fileLineInfo[5]) {}
-
-Student::Student(std::string& name, std::string& studentId, std::string& admissionYear,
-std::string& birthYear, std::string& departmentName, std::string& tel)
-  : name(name),
-    studentId(studentId),
-    admissionYear(admissionYear),
-    birthYear(birthYear),
-    tel(tel),
-    departmentName(departmentName) {}
+    tel(fileLineInfo[5]),
+    departmentName(fileLineInfo[4]) {}
 
 // public factory function (validate input value and return private constructor)
 
 Student Student::create(const std::vector<std::string>& fileLineInfo) {
-  if (!InsertionValidator::validate(fileLineInfo)) {
+  if (!validate(fileLineInfo)) {
     throw std::invalid_argument("Invalid student information");
   }
   return Student(fileLineInfo);

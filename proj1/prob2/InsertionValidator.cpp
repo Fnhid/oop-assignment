@@ -21,19 +21,18 @@ bool InsertionValidator::validate(const std::vector<std::string>& line) {
     return false;
   }
   if (line[2].length() != 4 || std::stoi(line[2]) > 2025 || std::stoi(line[2]) < 0) {
-    std::cout << std::stoi(line[2]);
     std::cout << "Invalid Admission Year.\n";
     return false;
   }
   if (std::stoi(line[1].substr(0, 4)) != std::stoi(line[2])) {
-    std::cout << "Admission year does not match with Student ID.";
+    std::cout << "Admission year does not match with Student ID.\n";
     return false;
   }
   if (line[3].length() != 4 || std::stoi(line[3]) > 2025 || std::stoi(line[3]) < 0) {
     std::cout << "Invalid Birth Year.\n";
     return false;
   }
-  if (line[4].length() > 12) {
+  if (line[5].length() > 12) {
     std::cout << "Invalid Tel: length should be less than or equal to 12.\n";
     return false;
   }

@@ -12,13 +12,17 @@
 #include "InsertionValidator.h"
 #include "FileHandler.h"
 class StudentManager : public InsertionValidator {
+  enum class SortMode: int { ByName=1, ByStudentId=2, ByBirthYear=3, ByDept=4 };
   std::vector<Student> students;
+  SortMode currentSortMode;
+
+  void sort();
 
 public:
-  StudentManager(std::vector<std::vector<std::string>> fileInfo);
+  explicit StudentManager(const std::vector<std::vector<std::string>>& fileInfo);
   void insert(FileHandler& f);
   void search() const;
-  void sort();
+  void setSortMode();
 
 };
 #endif //STUDENTMANAGER_H
