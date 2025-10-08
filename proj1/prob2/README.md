@@ -6,14 +6,6 @@ cmake ..
 make
 ./Prob2 [FileName]
 ```
-* Alternatively, if using the provided Makefile,
-```
-mkdir build
-cd build 
-cp ../Makefile .
-make
-./Prob2 [FileName]
-```
 
 ## Environment details:
 ```
