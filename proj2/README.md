@@ -15,7 +15,7 @@ Windows:
 cmd /c "type constructors.cpp comparisons.cpp addition.cpp multiplication.cpp > inf_int.cpp"
 ```
 
-위 명령어를 실행하여 main.cpp를 완성 시킨 후 아래 명령어를 실행하세요.
+위 명령어를 실행하여 inf_int.cpp를 완성 시킨 후 아래 명령어를 실행하세요.
 ```shell
 mkdir build
 cd build
