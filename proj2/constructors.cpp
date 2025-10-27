@@ -18,7 +18,7 @@ inf_int::inf_int(int n) {
     digits = new char[1];
     digits[0] = '0';
     thesign = true;
-    return;  // ← 추가!
+    return;
   }
 
   // 부호 처리
