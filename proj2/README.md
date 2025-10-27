@@ -21,7 +21,7 @@ mkdir build
 cd build
 cmake ..
 make
-./Prob2 [FileName]
+./Proj2
 ```
 
 
