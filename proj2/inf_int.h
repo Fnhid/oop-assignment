@@ -1,83 +1,67 @@
-//
-// Created by 차유현 on 25. 10. 25.
-//
 #ifndef _INF_INT_H_
 #define _INF_INT_H_
 
+#define V_VANILLA
+#define V_CAPACITY
+#define V_SBO
+#define V_FULL
+
 #include <iostream>
+#include <cstring>
 using namespace std;
 
 class inf_int
 {
 private:
-    char* digits;  // You may modify this to "string digits;" if you want.
-    unsigned int length;
-    bool thesign;   // true if positive , false if negative.
-    // ex) 15311111111111111 -> digits="11111111111111351", length=17, thesign=true;
-    // ex) -12345555555555 -> digits="55555555554321", length=14, thesign=false
-    // you may insert additional private members here.
+  char* digits;
+  unsigned int length;
+  bool thesign;
 
 public:
-    // ==========================================
-    // Constructors & Destructor (Team Member 1)
-    // ==========================================
-    inf_int();               // assign 0 as a default value
-    inf_int(int);
-    inf_int(const char*);
-    inf_int(const inf_int&); // copy constructor
-    ~inf_int();              // destructor
+  // Constructors & Destructor
+  inf_int();
+  inf_int(int n);
+  inf_int(const char* str);
+  inf_int(const inf_int& other);
+  ~inf_int();
 
-    // ==========================================
-    // Assignment Operator (Team Member 1)
-    // ==========================================
-    inf_int& operator=(const inf_int&); // assignment operator
+  // Assignment Operator
+  inf_int& operator=(const inf_int& rhs);
 
-    // ==========================================
-    // Comparison Operators (Team Member 2)
-    // ==========================================
-    friend bool operator==(const inf_int&, const inf_int&);
-    friend bool operator!=(const inf_int&, const inf_int&);
-    friend bool operator>(const inf_int&, const inf_int&);
-    friend bool operator<(const inf_int&, const inf_int&);
-    friend bool operator>=(const inf_int&, const inf_int&);  // ADDITIONAL
-    friend bool operator<=(const inf_int&, const inf_int&);  // ADDITIONAL
-
-    // ==========================================
-    // Arithmetic Operators (Team Member 3 & 4)
-    // ==========================================
-    friend inf_int operator+(const inf_int&, const inf_int&);
-    friend inf_int operator-(const inf_int&, const inf_int&);
-    friend inf_int operator*(const inf_int&, const inf_int&);
-    friend inf_int operator/(const inf_int&, const inf_int&);  // ADDITIONAL (optional)
-    friend inf_int operator%(const inf_int&, const inf_int&);  // ADDITIONAL (optional)
-
-    // ==========================================
-    // Compound Assignment Operators (Team Member 3 & 4)
-    // ==========================================
-    inf_int& operator+=(const inf_int&);  // ADDITIONAL
-    inf_int& operator-=(const inf_int&);  // ADDITIONAL
-    inf_int& operator*=(const inf_int&);  // ADDITIONAL
-    inf_int& operator/=(const inf_int&);  // ADDITIONAL (optional)
-
-    // ==========================================
-    // Increment/Decrement Operators (Team Member 3)
-    // ==========================================
-    inf_int& operator++();      // prefix increment (++i)   ADDITIONAL
-    inf_int operator++(int);    // postfix increment (i++)  ADDITIONAL
-    inf_int& operator--();      // prefix decrement (--i)   ADDITIONAL
-    inf_int operator--(int);    // postfix decrement (i--)  ADDITIONAL
-
-    // ==========================================
-    // Unary Operators (Team Member 2)
-    // ==========================================
-    inf_int operator-() const;  // unary minus (negation)   ADDITIONAL
-    inf_int operator+() const;  // unary plus               ADDITIONAL
-
-    // ==========================================
-    // Stream Operators (Team Member 1 & 2)
-    // ==========================================
-    friend ostream& operator<<(ostream&, const inf_int&);
-    friend istream& operator>>(istream&, inf_int&);  // ADDITIONAL
+  // Stream Operators
+  friend ostream& operator<<(ostream& out, const inf_int& num);
+  friend istream& operator>>(istream& in, inf_int& num);
+  //
+  // // Comparison Operators
+  // friend bool operator==(const inf_int& lhs, const inf_int& rhs);
+  // friend bool operator!=(const inf_int& lhs, const inf_int& rhs);
+  // friend bool operator>(const inf_int& lhs, const inf_int& rhs);
+  // friend bool operator<(const inf_int& lhs, const inf_int& rhs);
+  // friend bool operator>=(const inf_int& lhs, const inf_int& rhs);
+  // friend bool operator<=(const inf_int& lhs, const inf_int& rhs);
+  //
+  // // Arithmetic Operators
+  // friend inf_int operator+(const inf_int& lhs, const inf_int& rhs);
+  // friend inf_int operator-(const inf_int& lhs, const inf_int& rhs);
+  // friend inf_int operator*(const inf_int& lhs, const inf_int& rhs);
+  // friend inf_int operator/(const inf_int& lhs, const inf_int& rhs);
+  // friend inf_int operator%(const inf_int& lhs, const inf_int& rhs);
+  //
+  // // Compound Assignment Operators
+  // inf_int& operator+=(const inf_int& rhs);
+  // inf_int& operator-=(const inf_int& rhs);
+  // inf_int& operator*=(const inf_int& rhs);
+  // inf_int& operator/=(const inf_int& rhs);
+  //
+  // // Increment/Decrement Operators
+  // inf_int& operator++();
+  // inf_int operator++(int dummy);
+  // inf_int& operator--();
+  // inf_int operator--(int dummy);
+  //
+  // // Unary Operators
+  // inf_int operator-() const;
+  // inf_int operator+() const;
 };
 
 #endif
