@@ -1,4 +1,7 @@
 #include "inf_int.h"
+#include <math.h>
+
+#include <stdexcept>
 
 
 //====== Constructors =====
@@ -169,31 +172,316 @@ istream& operator>>(istream& in, inf_int& num) {
 }
 // ==== comparison ====
 // operator==
+bool operator==(const inf_int& lhs, const inf_int& rhs) {
+  if (lhs.length != rhs.length) return false;
+  if (lhs.thesign != rhs.thesign) return false;
+  for (int i = 0; i < lhs.length; i++) {
+    if (lhs.digits[i] != rhs.digits[i]) return false;
+  }
+
+  return true;
+}
 // operator!=
+bool operator!=(const inf_int& lhs, const inf_int& rhs) {
+  return !(lhs == rhs);
+}
+
 // operator>
+bool operator>(const inf_int& lhs, const inf_int& rhs) {
+  return rhs < lhs; // 반대로 비교
+}
+
 // operator<
+
+bool operator<(const inf_int& lhs, const inf_int& rhs) {
+  if (lhs.thesign != rhs.thesign) {
+    return !lhs.thesign; // 음수면 true
+  }
+
+  if (lhs.thesign) {
+    if (lhs.length != rhs.length) return lhs.length < rhs.length;
+    for (int i = lhs.length - 1; i >= 0; i--) {
+      if (lhs.digits[i] != rhs.digits[i]) {
+        return lhs.digits[i] < rhs.digits[i];
+      }
+    }
+    return false;
+  }
+
+  if (lhs.length != rhs.length) return lhs.length > rhs.length;
+  for (int i = lhs.length - 1; i >= 0; i--) {
+    if (lhs.digits[i] != rhs.digits[i]) {
+      return lhs.digits[i] > rhs.digits[i];
+    }
+  }
+  return false;
+}
+
 // operator>=
+bool operator>=(const inf_int& lhs, const inf_int& rhs) {
+  return !(lhs < rhs);  // a < b가 아니면 a >= b
+}
+
 // operator<=
+bool operator<=(const inf_int& lhs, const inf_int& rhs) {
+  return !(lhs > rhs);  // a > b가 아니면 a <= b
+}
 
-// ==== unary arithmetic op ====
-// operator-()
-// operator+()// ===== addition =====
-// operator+
-// operator-
-// operator+=
-// operator-=
 
-// operator++()
-// operator++(int)
-// operator--()
-// operator--(int)
+inf_int operator+(const inf_int& lhs, const inf_int& rhs) {
+  // 🔹 Case 1: 둘 다 양수 → 일반 덧셈
+  if (lhs.thesign && rhs.thesign) {
+    unsigned int max_len = (lhs.length > rhs.length) ? lhs.length : rhs.length;
+    char* temp = new char[max_len + 2];
+    int carry = 0;
+    unsigned int i;
 
-// static abs_add()
-// static abs_subtract()
-// static abs_compare()// ===== multiplication =====
+    for (i = 0; i < max_len; i++) {
+      int da = (i < lhs.length) ? lhs.digits[i] - '0' : 0;
+      int db = (i < rhs.length) ? rhs.digits[i] - '0' : 0;
+      int sum = da + db + carry;
+      temp[i] = (sum % 10) + '0';
+      carry = sum / 10;
+    }
+    if (carry) temp[i++] = carry + '0';
+    temp[i] = '\0';
+
+    inf_int result;
+    delete[] result.digits;
+    result.length = i;
+    result.thesign = true;
+    result.digits = new char[i + 1];
+    strcpy(result.digits, temp);
+    delete[] temp;
+    return result;
+  }
+
+  // 🔹 Case 2: 음수 포함 → 9의 보수 방식
+  unsigned int max_len = (lhs.length > rhs.length) ? lhs.length : rhs.length;
+  char* temp = new char[max_len + 2];
+  int carry = 0;
+  unsigned int i;
+
+  // 1. lhs를 9의 보수로 변환 (필요시)
+  char* lhs_comp = new char[max_len];
+  for(i = 0; i < max_len; i++){
+    int dlhs = (i < lhs.length) ? lhs.digits[i] - '0' : 0;
+    lhs_comp[i] = (!rhs.thesign ? (9 - dlhs) : dlhs) + '0';
+  }
+
+  // 2. rhs를 9의 보수로 변환 (필요시)
+  char* rhs_comp = new char[max_len];
+  for(i = 0; i < max_len; i++){
+    int drhs = (i < rhs.length) ? rhs.digits[i] - '0' : 0;
+    rhs_comp[i] = (!rhs.thesign ? (9 - drhs) : drhs) + '0';
+  }
+
+  // 3. 덧셈 수행
+  for (i = 0; i < max_len; i++) {
+    int da = lhs_comp[i] - '0';
+    int db = rhs_comp[i] - '0';
+    int sum = da + db + carry;
+    temp[i] = (sum % 10) + '0';
+    carry = sum / 10;
+  }
+
+  // 4. 결과 처리
+  char* result_digits;
+  bool result_sign;
+  unsigned int result_len = max_len;
+
+  if(carry != 0){
+    // End-around carry 발생 → 양수
+    result_sign = true;
+    carry = 1;
+    for(i = 0; i < max_len; i++){
+      int sum = (temp[i] - '0') + carry;
+      temp[i] = (sum % 10) + '0';
+      carry = sum / 10;
+    }
+    result_digits = temp;
+  }
+  else{
+    // 음수 결과: 9의 보수 복원
+    result_sign = false;
+    char* temp2 = new char[max_len + 1];
+    for(i = 0; i < max_len; i++){
+      temp2[i] = (9 - (temp[i] - '0')) + '0';
+    }
+    temp2[max_len] = '\0';
+    result_digits = temp2;
+  }
+
+  // 5. 앞의 0 제거
+  while (result_len > 1 && result_digits[result_len - 1] == '0') {
+    result_len--;
+  }
+
+  // 6. 결과 생성
+  inf_int result;
+  delete[] result.digits;
+  result.length = result_len;
+  result.thesign = result_sign;
+  result.digits = new char[result_len + 1];
+  for(i = 0; i < result_len; i++){
+    result.digits[i] = result_digits[i];
+  }
+  result.digits[result_len] = '\0';
+
+  // 메모리 해제
+  delete[] lhs_comp;
+  delete[] rhs_comp;
+  if(!result_sign) delete[] result_digits;  // temp2만 delete
+  delete[] temp;
+
+  return result;
+}
+
+
+inf_int& inf_int::operator+=(const inf_int &rhs){
+  *this = *this + rhs;
+  return *this;
+}
+
+inf_int operator-(const inf_int& lhs, const inf_int& rhs){
+
+
+}
+
+inf_int& inf_int::operator-=(const inf_int& rhs){
+  *this = *this - rhs;
+  return *this;
+}
+
+
+inf_int inf_int::abs_add(const inf_int& lhs, const inf_int& rhs){
+  inf_int A = lhs;
+  inf_int B = rhs;
+  A.thesign = true;
+  B.thesign = true;
+  return A + B;
+}
+inf_int inf_int::abs_subtract(const inf_int& lhs, const inf_int& rhs){
+  inf_int A = lhs;
+  inf_int B = rhs;
+  A.thesign = true;
+  B.thesign = true;
+  return A - B;
+}
+int inf_int::abs_compare(const inf_int& lhs, const inf_int& rhs){
+  if(lhs.length > rhs.length) return 1;
+  if(lhs.length < rhs.length) return -1;
+  for(int i = lhs.length -1; i>=0; i--){
+    if(lhs.digits[i] > rhs.digits[i])
+      return 1;
+    if(lhs.digits[i] < rhs.digits[i])
+      return -1;
+  }
+  return 0;
+}
 
 // operator*
-// operator*=
-// operator/
-// operator%
+inf_int operator*(const inf_int& lhs, const inf_int& rhs) {
+  inf_int result;
+  result.length = lhs.length + rhs.length;
+  result.digits = new char[result.length];
+  memset(result.digits, '0', result.length);
+  result.thesign = (lhs.thesign == rhs.thesign);
 
+  for (unsigned int i = 0; i < lhs.length; i++) {
+    int carry = 0;
+    for (unsigned int j = 0; j < rhs.length; j++) {
+      int temp = (result.digits[i + j] - '0') +
+                 (lhs.digits[i] - '0') * (rhs.digits[j] - '0') + carry;
+      result.digits[i + j] = (temp % 10) + '0';
+      carry = temp / 10;
+      // carry가 남았을 때 마지막 위치 확인
+      if (carry > 0 && (i + rhs.length) < result.length) {
+        result.digits[i + rhs.length] =
+            ((result.digits[i + rhs.length] - '0') + carry) + '0';
+      }
+    }
+  }
+
+  while (result.length > 1 && result.digits[result.length - 1] == '0') {
+    result.length--;
+  }
+
+  return result;
+}
+
+// operator*=
+inf_int& inf_int::operator*=(const inf_int& rhs) {
+  *this = *this * rhs;
+  return *this;
+}
+
+inf_int operator/(const inf_int& lhs, const inf_int& rhs) {
+  if (rhs == inf_int(0)) {
+    throw std::runtime_error("Divisor is zero");
+  }
+
+  inf_int result;
+  inf_int current;
+  result.length = lhs.length;
+  result.digits = new char[result.length];
+  memset(result.digits, '0', result.length);
+  result.thesign = (lhs.thesign == rhs.thesign);
+
+  inf_int absLhs = lhs;
+  inf_int absRhs = rhs;
+  absLhs.thesign = true;
+  absRhs.thesign = true;
+
+  for (int i = lhs.length - 1; i >= 0; i--) {
+    current = current * inf_int(10) + inf_int(lhs.digits[i] - '0');
+
+    int count = 0;
+    while (current >= absRhs) {
+      current = current - absRhs;
+      count++;
+    }
+    result.digits[i] = count + '0';
+  }
+
+  while (result.length > 1 && result.digits[result.length - 1] == '0') {
+    result.length--;
+  }
+
+  result.thesign = (lhs.thesign == rhs.thesign);
+  return result;
+}
+
+// operator%
+inf_int operator%(const inf_int& lhs, const inf_int& rhs) {
+  if (rhs == inf_int(0)) {
+    throw std::runtime_error("Divisor is zero");
+  }
+
+  inf_int current;
+  inf_int result;
+
+  inf_int absLhs = lhs;
+  inf_int absRhs = rhs;
+  absLhs.thesign = true;
+  absRhs.thesign = true;
+
+  for (int i = lhs.length - 1; i >= 0; i--) {
+    current = current * inf_int(10) + inf_int(lhs.digits[i] - '0');
+
+    int count = 0;
+    while (current >= absRhs) {
+      current = current - absRhs;
+      count++;
+    }
+    result.digits[i] = count + '0';  // quotient (사실 %에서는 필요 없음)
+  }
+
+  while (current.length > 1 && current.digits[current.length - 1] == '0') {
+    current.length--;
+  }
+
+  current.thesign = lhs.thesign;
+
+  return current;
+}

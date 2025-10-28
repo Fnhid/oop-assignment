@@ -33,26 +33,26 @@ public:
   friend istream& operator>>(istream& in, inf_int& num);
   //
   // // Comparison Operators
-  // friend bool operator==(const inf_int& lhs, const inf_int& rhs);
-  // friend bool operator!=(const inf_int& lhs, const inf_int& rhs);
-  // friend bool operator>(const inf_int& lhs, const inf_int& rhs);
-  // friend bool operator<(const inf_int& lhs, const inf_int& rhs);
-  // friend bool operator>=(const inf_int& lhs, const inf_int& rhs);
-  // friend bool operator<=(const inf_int& lhs, const inf_int& rhs);
+   friend bool operator==(const inf_int& lhs, const inf_int& rhs);
+   friend bool operator!=(const inf_int& lhs, const inf_int& rhs);
+   friend bool operator>(const inf_int& lhs, const inf_int& rhs);
+   friend bool operator<(const inf_int& lhs, const inf_int& rhs);
+   friend bool operator>=(const inf_int& lhs, const inf_int& rhs);
+   friend bool operator<=(const inf_int& lhs, const inf_int& rhs);
   //
   // // Arithmetic Operators
-  // friend inf_int operator+(const inf_int& lhs, const inf_int& rhs);
-  // friend inf_int operator-(const inf_int& lhs, const inf_int& rhs);
-  // friend inf_int operator*(const inf_int& lhs, const inf_int& rhs);
-  // friend inf_int operator/(const inf_int& lhs, const inf_int& rhs);
-  // friend inf_int operator%(const inf_int& lhs, const inf_int& rhs);
+  friend inf_int operator+(const inf_int& lhs, const inf_int& rhs);
+   friend inf_int operator-(const inf_int& lhs, const inf_int& rhs);
+   friend inf_int operator*(const inf_int& lhs, const inf_int& rhs);
+   friend inf_int operator/(const inf_int& lhs, const inf_int& rhs);
+   friend inf_int operator%(const inf_int& lhs, const inf_int& rhs);
   //
   // // Compound Assignment Operators
-  // inf_int& operator+=(const inf_int& rhs);
-  // inf_int& operator-=(const inf_int& rhs);
-  // inf_int& operator*=(const inf_int& rhs);
-  // inf_int& operator/=(const inf_int& rhs);
-  //
+  inf_int& operator+=(const inf_int& rhs);
+   inf_int& operator-=(const inf_int& rhs);
+   inf_int& operator*=(const inf_int& rhs);
+   inf_int& operator/=(const inf_int& rhs);
+
   // // Increment/Decrement Operators
   // inf_int& operator++();
   // inf_int operator++(int dummy);
@@ -62,6 +62,9 @@ public:
   // // Unary Operators
   // inf_int operator-() const;
   // inf_int operator+() const;
+  static inf_int abs_add(const inf_int& a, const inf_int& b);
+  static inf_int abs_subtract(const inf_int& a, const inf_int& b);
+  static int abs_compare(const inf_int& a, const inf_int& b);
 };
 
 #endif

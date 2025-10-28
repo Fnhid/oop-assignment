@@ -5,8 +5,8 @@ set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 set(SOURCES
-        main.cpp
         inf_int.cpp
+        main.cpp
 )
 
 set(HEADERS
