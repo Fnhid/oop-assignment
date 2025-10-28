@@ -36,7 +36,7 @@ make
 
 - [x] operator=
 - [ ] operator==, operator!=
-- [ ] operator>, operator<
+- [X] operator>, operator<
 - [x] operator<<  // 출력 스트림
 
 - [X] operator+
@@ -48,7 +48,7 @@ make
 - [ ] 보고서 초안 작성
 
 #### 추가 구현
-- [ ] operator>=, operator<=
+- [X] operator>=, operator<=
 
 - [ ] operator+=,
 - [X] operator-=
