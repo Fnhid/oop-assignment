@@ -9,61 +9,6 @@
 // static abs_add()
 // static abs_subtract()
 // static abs_compare()
-/*
-inf_int operator+(const inf_int& a, const inf_int& b) {
-
-  unsigned int max_len = (a.length > b.length) ? a.length : b.length;
-  char* temp = new char[max_len + 2]; // carry 자리 + null
-  int carry = 0;
-  unsigned int i;
-  inf_int result;
-
-    if(!a.thesign){
-      char* temp2 = new char[a.length];
-      for(i=0; i<a.length; i++){
-        temp2[i] = (9 - (a.digit[i] -'0')) + '0';
-      }
-    }
-    if(!b.thesign){
-      char* temp2 = new char[b.length];
-      for(i=0; i<b.length; i++){
-        temp2[i] = (9 - (b.digit[i] -'0')) + '0';
-      }
-    }
-
-    for (i = 0; i < max_len; i++) {
-      int da = (i < a.length) ? a.digits[i] - '0' : 0;
-      int db = (i < b.length) ? b.digits[i] - '0' : 0;
-      int sum = da + db + carry;
-      temp[i] = (sum % 10) + '0';
-      carry = sum / 10;
-    }
-
-
-    if(carry != 0){
-      //overflow 발생, 양수
-      inf_int A(1);
-      temp + A;
-    }
-    else{
-      char* temp2 = new char[max_len];
-      for(i=0; i<max_len; i++){
-        temp2[i] = (9 - (temp[i] -'0')) + '0';
-      }
-    }
-
-    inf_int result;
-    delete[] result.digits;
-    result.length = max_len;
-    result.thesign = (carry != 0) ? true : false;
-    result.digits = new char[max_len + 1];
-    strcpy(result.digits, temp2);
-    delete[] temp2;
-    return result;
-
-}
-*/
-
 inf_int operator+(const inf_int& a, const inf_int& b) {
   // 🔹 Case 1: 둘 다 양수 → 일반 덧셈
   if (a.thesign && b.thesign) {
