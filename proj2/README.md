@@ -28,34 +28,35 @@ make
 
 ### What to implement
 
-- [ ] inf_int()
-- [ ] inf_int(int)
-- [ ] inf_int(const char*)
-- [ ] inf_int(const inf_int&)
-- [ ] ~inf_int()
+- [x] inf_int()
+- [x] inf_int(int)
+- [x] inf_int(const char*)
+- [x] inf_int(const inf_int&)
+- [x] ~inf_int()
 
-- [ ] operator=
+- [x] operator=
 - [ ] operator==, operator!=
 - [ ] operator>, operator<
-- [ ] operator<<  // 출력 스트림
+- [x] operator<<  // 출력 스트림
 
-- [ ] operator+
-- [ ] operator-
+- [X] operator+
+- [X] operator-
 - [ ] 헬퍼 함수들 (abs_add, abs_subtract 등)
 
-- [ ] operator*
+- [x] operator*
 - [ ] main.cpp 테스트 프로그램 작성
 - [ ] 보고서 초안 작성
 
 #### 추가 구현
 - [ ] operator>=, operator<=
 
-- [ ] operator+=, operator-=
-- [ ] operator*=
+- [ ] operator+=,
+- [X] operator-=
+- [x] operator*=
 
-- [ ] operator/, operator%
+- [x] operator/, operator%
 
-- [ ] operator>>
+- [x] operator>>
 
 - [ ] operator++(), operator++(int)  // ++i, i++
 
