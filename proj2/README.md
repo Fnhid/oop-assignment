@@ -39,8 +39,8 @@ make
 - [ ] operator>, operator<
 - [x] operator<<  // 출력 스트림
 
-- [ ] operator+
-- [ ] operator-
+- [X] operator+
+- [X] operator-
 - [ ] 헬퍼 함수들 (abs_add, abs_subtract 등)
 
 - [x] operator*
@@ -50,7 +50,8 @@ make
 #### 추가 구현
 - [ ] operator>=, operator<=
 
-- [ ] operator+=, operator-=
+- [ ] operator+=,
+- [X] operator-=
 - [x] operator*=
 
 - [x] operator/, operator%
