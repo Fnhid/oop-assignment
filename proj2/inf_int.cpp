@@ -381,21 +381,29 @@ int inf_int::abs_compare(const inf_int& lhs, const inf_int& rhs){
 }
 
 // operator*
+// operator*
 inf_int operator*(const inf_int& lhs, const inf_int& rhs) {
-  inf_int result;
-  result.length = lhs.length + rhs.length;
-  result.digits = new char[result.length];
-  memset(result.digits, '0', result.length);
-  result.thesign = (lhs.thesign == rhs.thesign);
-
+  inf_int result;                             // return 할 객체 생성
+  result.length = lhs.length + rhs.length;    // return할 객체의 최대길이
+  result.digits = new char[result.length];    // digits 자리수 메모리 할당
+  memset(result.digits, '0', result.length);  // digits 배열 모두 '0'으로 초기화
+  result.thesign =
+      (lhs.thesign == rhs.thesign);  // lhs와 rhs의 부호가 같으면 -> true
+                                     // 그렇지 않으면 -> false
   for (unsigned int i = 0; i < lhs.length; i++) {
-    int carry = 0;
+    int carry = 0;  // 자리올림 변수
     for (unsigned int j = 0; j < rhs.length; j++) {
+      //'0'을 빼서 char형 숫자('0', '7') 을 실제 int형(0, 7) 로 변환
+      // i,j 자리 곱셈 결과에 이전 누적값(result)과 자리올림(carry)을 더함
       int temp = (result.digits[i + j] - '0') +
                  (lhs.digits[i] - '0') * (rhs.digits[j] - '0') + carry;
-      result.digits[i + j] = (temp % 10) + '0';
-      carry = temp / 10;
-      // carry가 남았을 때 마지막 위치 확인
+      result.digits[i + j] =
+          (temp % 10) + '0';  // temp의 나머지를 digits에 대입
+      carry = temp / 10;      // temp의 몫을 다음에 더할 carry에 대입
+      // 모든 j 루프(곱셈 자리) 처리가 끝난 후,
+      // 여전히 carry(자리올림)가 남아 있다면 다음 자릿수(i + rhs.length)에
+      // 더해줌. 예: 9 * 9 = 81 → 마지막 자리 계산 후 carry = 8 남음 → 다음
+      // 자리로 올림. (result[i + rhs.length]이 배열 범위 내일 때만 수행)
       if (carry > 0 && (i + rhs.length) < result.length) {
         result.digits[i + rhs.length] =
             ((result.digits[i + rhs.length] - '0') + carry) + '0';
@@ -403,6 +411,8 @@ inf_int operator*(const inf_int& lhs, const inf_int& rhs) {
     }
   }
 
+  // memset에서 모든 배열에 '0'을 대입하였기에 쓰지않은 '0' 문자열 제거
+  // length를 줄이는 식으로 문자열을 제거함
   while (result.length > 1 && result.digits[result.length - 1] == '0') {
     result.length--;
   }
