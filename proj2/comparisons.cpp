@@ -16,14 +16,14 @@ bool operator!=(const inf_int& lhs, const inf_int& rhs) {
 
 // operator>
 bool operator>(const inf_int& lhs, const inf_int& rhs) {
-  return rhs < lhs; // 반대로 비교
+  return rhs < lhs;  // 반대로 비교
 }
 
 // operator<
 
 bool operator<(const inf_int& lhs, const inf_int& rhs) {
   if (lhs.thesign != rhs.thesign) {
-    return !lhs.thesign; // 음수면 true
+    return !lhs.thesign;  // 음수면 true
   }
 
   if (lhs.thesign) {
@@ -57,4 +57,14 @@ bool operator<=(const inf_int& lhs, const inf_int& rhs) {
 
 // ==== unary arithmetic op ====
 // operator-()
+inf_int inf_int::operator-() const {
+  inf_int result = *this;
+  result.thesign = !thesign;  // 부호 반전
+  return result;
+}
+
 // operator+()
+inf_int inf_int::operator+() {
+  inf_int result = *this;
+  return result;  // 부호 유지
+}
