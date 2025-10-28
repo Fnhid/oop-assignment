@@ -15,9 +15,45 @@ bool operator!=(const inf_int& lhs, const inf_int& rhs) {
 }
 
 // operator>
+bool operator>(const inf_int& lhs, const inf_int& rhs) {
+  return rhs < lhs; // 반대로 비교
+}
+
 // operator<
+
+bool operator<(const inf_int& lhs, const inf_int& rhs) {
+  if (lhs.thesign != rhs.thesign) {
+    return !lhs.thesign; // 음수면 true
+  }
+
+  if (lhs.thesign) {
+    if (lhs.length != rhs.length) return lhs.length < rhs.length;
+    for (int i = lhs.length - 1; i >= 0; i--) {
+      if (lhs.digits[i] != rhs.digits[i]) {
+        return lhs.digits[i] < rhs.digits[i];
+      }
+    }
+    return false;
+  }
+
+  if (lhs.length != rhs.length) return lhs.length > rhs.length;
+  for (int i = lhs.length - 1; i >= 0; i--) {
+    if (lhs.digits[i] != rhs.digits[i]) {
+      return lhs.digits[i] > rhs.digits[i];
+    }
+  }
+  return false;
+}
+
 // operator>=
+bool operator>=(const inf_int& lhs, const inf_int& rhs) {
+  return !(lhs < rhs);  // a < b가 아니면 a >= b
+}
+
 // operator<=
+bool operator<=(const inf_int& lhs, const inf_int& rhs) {
+  return !(lhs > rhs);  // a > b가 아니면 a <= b
+}
 
 // ==== unary arithmetic op ====
 // operator-()
