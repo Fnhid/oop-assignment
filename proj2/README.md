@@ -43,7 +43,7 @@ make
 - [ ] operator-
 - [ ] 헬퍼 함수들 (abs_add, abs_subtract 등)
 
-- [ ] operator*
+- [x] operator*
 - [ ] main.cpp 테스트 프로그램 작성
 - [ ] 보고서 초안 작성
 
@@ -51,9 +51,9 @@ make
 - [ ] operator>=, operator<=
 
 - [ ] operator+=, operator-=
-- [ ] operator*=
+- [x] operator*=
 
-- [ ] operator/, operator%
+- [x] operator/, operator%
 
 - [ ] operator>>
 
