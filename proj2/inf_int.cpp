@@ -369,10 +369,11 @@ inf_int& inf_int::operator++() {
   return *this;
 }
 
+// operator++(int)
 inf_int inf_int::operator++(int dummy) {
-  inf_int A = *this;
-  ++(A);
-  return A;
+  inf_int result = *this;
+  *this = *this + inf_int(1);
+  return result;  // a++
 }
 
 inf_int operator-(const inf_int& a, const inf_int& b) {
@@ -393,10 +394,11 @@ inf_int& inf_int::operator--() {
   return *this;
 }
 
+// operator--(int)
 inf_int inf_int::operator--(int dummy) {
-  inf_int A = *this;
-  --(A);
-  return A;
+  inf_int result = *this;
+  *this = *this - inf_int(1);
+  return result;
 }
 
 inf_int inf_int::abs_add(const inf_int& a, const inf_int& b) {
@@ -425,10 +427,11 @@ int inf_int::abs_compare(const inf_int& a, const inf_int& b) {
 
 // operator*
 inf_int operator*(const inf_int& lhs, const inf_int& rhs) {
-  inf_int result;                             // return 할 객체 생성
-  result.length = lhs.length + rhs.length;    // return할 객체의 최대길이
-  result.digits = new char[result.length];    // digits 자리수 메모리 할당
-  memset(result.digits, '0', result.length);  // digits 배열 모두 '0'으로 초기화
+  inf_int result;                           // return 할 객체 생성
+  result.length = lhs.length + rhs.length;  // return할 객체의 최대길이
+  result.digits = new char[result.length];  // digits 자리수 메모리 할당
+  memset(result.digits, '0',
+         result.length);  // digits 배열 모두 '0'으로 초기화
   result.thesign =
       (lhs.thesign == rhs.thesign);  // lhs와 rhs의 부호가 같으면 -> true
                                      // 그렇지 않으면 -> false
@@ -505,10 +508,12 @@ inf_int operator/(const inf_int& lhs, const inf_int& rhs) {
   }
 
   // quotient가 0이면 자리수는 1로 처리,
-  // 그렇지 않으면 log10(quotient)로 자릿수 계산 (예: 1234 → log10=3.x → 4자리)
+  // 그렇지 않으면 log10(quotient)로 자릿수 계산 (예: 1234 → log10=3.x →
+  // 4자리)
   result.length = (quotient == 0) ? 1 : static_cast<int>(log10(quotient)) + 1;
-  result.digits = new char[result.length];    // digits 자리수 메모리 할당
-  memset(result.digits, '0', result.length);  // digits 배열 모두 '0'으로 초기화
+  result.digits = new char[result.length];  // digits 자리수 메모리 할당
+  memset(result.digits, '0',
+         result.length);  // digits 배열 모두 '0'으로 초기화
   for (int i = result.length - 1; i >= 0; i--) {
     // quotient를 10^i로 나눈 몫을 현재 자리의 숫자로 변환하여 저장
     // (큰 자리부터 차례로 '0'을 더해 문자형 숫자로 변환)
@@ -555,10 +560,12 @@ inf_int operator%(const inf_int& lhs, const inf_int& rhs) {
 
   int remainder = dividend;
   // remainder가 0이면 자리수는 1로 처리,
-  // 그렇지 않으면 log10(remainder)로 자릿수 계산 (예: 1234 → log10=3.x → 4자리)
+  // 그렇지 않으면 log10(remainder)로 자릿수 계산 (예: 1234 → log10=3.x →
+  // 4자리)
   result.length = (remainder == 0) ? 1 : static_cast<int>(log10(remainder)) + 1;
-  result.digits = new char[result.length];    // digits 자리수 메모리 할당
-  memset(result.digits, '0', result.length);  // digits 배열 모두 '0'으로 초기화
+  result.digits = new char[result.length];  // digits 자리수 메모리 할당
+  memset(result.digits, '0',
+         result.length);  // digits 배열 모두 '0'으로 초기화
   for (int i = result.length - 1; i >= 0; i--) {
     // remainder를 10^i로 나눈 몫을 현재 자리의 숫자로 변환하여 저장
     // (큰 자리부터 차례로 '0'을 더해 문자형 숫자로 변환)
