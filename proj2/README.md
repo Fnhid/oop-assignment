@@ -20,22 +20,22 @@ make
 - [x] ~inf_int()
 
 - [x] operator=
-- [ ] operator==, operator!=
+- [x] operator==, operator!=
 - [X] operator>, operator<
 - [x] operator<<  // 출력 스트림
 
 - [X] operator+
 - [X] operator-
-- [ ] 헬퍼 함수들 (abs_add, abs_subtract 등)
+- [x] 헬퍼 함수들 (abs_add, abs_subtract 등)
 
 - [x] operator*
-- [ ] main.cpp 테스트 프로그램 작성
+- [x] main.cpp 테스트 프로그램 작성
 - [ ] 보고서 초안 작성
 
 #### 추가 구현
 - [X] operator>=, operator<=
 
-- [ ] operator+=,
+- [x] operator+=,
 - [X] operator-=
 - [x] operator*=
 
@@ -43,8 +43,8 @@ make
 
 - [x] operator>>
 
-- [ ] operator++(), operator++(int)  // ++i, i++
+- [x] operator++(), operator++(int)  // ++i, i++
 
-- [ ] operator--(), operator--(int)  // --i, i--
+- [x] operator--(), operator--(int)  // --i, i--
 
-- [ ] operator-(), operator+()       // 단항 연산
+- [x] operator-(), operator+()       // 단항 연산
