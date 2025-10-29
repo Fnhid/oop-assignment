@@ -542,7 +542,7 @@ inf_int operator%(const inf_int& lhs, const inf_int& rhs) {
   for (int i = lhs.length - 1; i >= 0; i--) {
     int count = 0;  // dividend - divisor을 몇 번 했는지 체크하는 변수
     dividend = dividend * 10 + (lhs.digits[i] - '0');
-    if (dividend > divisor) {
+    if (dividend >= divisor) {
       while (dividend >= divisor) {
         dividend = dividend - divisor;
       }
