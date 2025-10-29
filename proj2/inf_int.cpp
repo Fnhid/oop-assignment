@@ -2,8 +2,6 @@
 
 #include <math.h>
 
-#include <cmath>
-
 #include <stdexcept>
 
 
@@ -498,6 +496,11 @@ inf_int operator/(const inf_int& lhs, const inf_int& rhs) {
 
   result.thesign = (lhs.thesign == rhs.thesign);
   return result;
+}
+
+inf_int& inf_int::operator/=(const inf_int& rhs) {
+  *this = *this / rhs;
+  return *this;
 }
 
 // operator%
