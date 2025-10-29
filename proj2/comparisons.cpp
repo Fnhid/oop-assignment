@@ -64,7 +64,7 @@ inf_int inf_int::operator-() const {
 }
 
 // operator+()
-inf_int inf_int::operator+() {
+inf_int inf_int::operator+() const{
   inf_int result = *this;
   return result;  // 부호 유지
 }

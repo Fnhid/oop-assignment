@@ -54,14 +54,14 @@ public:
    inf_int& operator/=(const inf_int& rhs);
 
   // // Increment/Decrement Operators
-  // inf_int& operator++();
-  // inf_int operator++(int dummy);
-  // inf_int& operator--();
-  // inf_int operator--(int dummy);
+  inf_int& operator++();
+  inf_int operator++(int dummy);
+  inf_int& operator--();
+  inf_int operator--(int dummy);
   //
   // // Unary Operators
-  // inf_int operator-() const;
-  // inf_int operator+() const;
+  inf_int operator-() const;
+  inf_int operator+() const;
   static inf_int abs_add(const inf_int& a, const inf_int& b);
   static inf_int abs_subtract(const inf_int& a, const inf_int& b);
   static int abs_compare(const inf_int& a, const inf_int& b);

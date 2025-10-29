@@ -1,14 +1,10 @@
 // ===== addition =====
-// operator+=
 
 // operator++()
 // operator++(int)
 // operator--()
 // operator--(int)
 
-// static abs_add()
-// static abs_subtract()
-// static abs_compare()
 inf_int operator+(const inf_int& a, const inf_int& b) {
   // 🔹 Case 1: 둘 다 양수 → 일반 덧셈
   if (a.thesign && b.thesign) {
@@ -133,6 +129,8 @@ inf_int& operator-=(const inf_int& rhs){
   *this = *this - rhs;
   return *this;
 }
+
+
 
 
 inf_int abs_add(const inf_int& a, const inf_int& b){

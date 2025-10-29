@@ -75,6 +75,11 @@ inf_int operator/(const inf_int& lhs, const inf_int& rhs) {
   return result;
 }
 
+inf_int& inf_int::operator/=(const inf_int& rhs){
+  *this = *this / rhs;
+  return *this;
+}
+
 // operator%
 inf_int operator%(const inf_int& lhs, const inf_int& rhs) {
   if (rhs == inf_int(0)) {
