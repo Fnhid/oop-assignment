@@ -1,14 +1,8 @@
 // ===== addition =====
-// operator+=
 
-// operator++()
-// operator++(int)
 // operator--()
 // operator--(int)
 
-// static abs_add()
-// static abs_subtract()
-// static abs_compare()
 inf_int operator+(const inf_int& a, const inf_int& b) {
   // 🔹 Case 1: 둘 다 양수 → 일반 덧셈
   if (a.thesign && b.thesign) {
@@ -119,43 +113,71 @@ inf_int operator+(const inf_int& a, const inf_int& b) {
 }
 
 
-inf_int& operator+=(const inf_int &n){
+inf_int& inf_int::operator+=(const inf_int &n){
   *this = *this + n;
   return *this;
 }
 
-inf_int operator-(const inf_int& a, const inf_int&b){
+inf_int& inf_int::operator++(){
+  inf_int A(1);
+  *this = *this + A;
+  return *this;
+}
 
+inf_int inf_int::operator++(int dummy){
+  inf_int A = *this;
+  ++(A);
+  return A;
+}
+
+
+inf_int operator-(const inf_int& a, const inf_int&b){
+  inf_int neg_b = b;
+  neg_b.thesign = !b.thesign;
+
+  return a + neg_b;
 
 }
 
-inf_int& operator-=(const inf_int& rhs){
+inf_int& inf_int::operator-=(const inf_int& rhs){
   *this = *this - rhs;
   return *this;
 }
 
+inf_int& inf_int::operator--(){
+  inf_int A(1);
+  *this = *this - A;
+  return *this;
+}
 
-inf_int abs_add(const inf_int& a, const inf_int& b){
+inf_int inf_int::operator--(int dummy){
+  inf_int A = *this;
+  --(A);
+  return A;
+}
+
+
+inf_int inf_int::abs_add(const inf_int& a, const inf_int& b){
   inf_int A = a;
   inf_int B = b;
   A.thesign = true;
-  B.thesifn = true;
+  B.thesign = true;
   return A + B;
 }
-inf_int abs_subtract(const inf_int& a, const inf_int& b){
+inf_int inf_int::abs_subtract(const inf_int& a, const inf_int& b){
   inf_int A = a;
   inf_int B = b;
   A.thesign = true;
-  B.thesifn = true;
+  B.thesign = true;
   return A - B;
 }
-int abs_compare(const inf_int& a, const inf_int& b){
+int inf_int::abs_compare(const inf_int& a, const inf_int& b){
   if(a.length > b.length) return 1;
   if(a.length < b.length) return -1;
   for(int i = a.length -1; i>=0; i--){
-    if(a.digit[i] > b.digit[i])
+    if(a.digits[i] > b.digits[i])
       return 1;
-    if(a.digit[i] < b.digit[i])
+    if(a.digits[i] < b.digits[i])
       return -1;
   }
   return 0;
