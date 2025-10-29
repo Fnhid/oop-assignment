@@ -325,12 +325,12 @@ inf_int operator+(const inf_int& a, const inf_int& b) {
   } else {
     // 음수 결과: 9의 보수 복원
     result_sign = false;
-    char* temp2 = new char[max_len + 1];
+    //char* temp2 = new char[max_len + 1];
     for (i = 0; i < max_len; i++) {
-      temp2[i] = (9 - (temp[i] - '0')) + '0';
+      temp[i] = (9 - (temp[i] - '0')) + '0';
     }
-    temp2[max_len] = '\0';
-    result_digits = temp2;
+    temp[max_len] = '\0';
+    result_digits = temp;
   }
 
   // 5. 앞의 0 제거
