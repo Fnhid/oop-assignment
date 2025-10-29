@@ -5,19 +5,23 @@
 #define V_CAPACITY
 #define V_SBO
 #define V_FULL
+#define _CRT_SECURE_NO_WARNINGS
 
-#include <iostream>
+#include <math.h>
+
+#include <cmath>
 #include <cstring>
+#include <iostream>
+#include <stdexcept>
 using namespace std;
 
-class inf_int
-{
-private:
+class inf_int {
+ private:
   char* digits;
   unsigned int length;
   bool thesign;
 
-public:
+ public:
   // Constructors & Destructor
   inf_int();
   inf_int(int n);
@@ -33,25 +37,25 @@ public:
   friend istream& operator>>(istream& in, inf_int& num);
   //
   // // Comparison Operators
-   friend bool operator==(const inf_int& lhs, const inf_int& rhs);
-   friend bool operator!=(const inf_int& lhs, const inf_int& rhs);
-   friend bool operator>(const inf_int& lhs, const inf_int& rhs);
-   friend bool operator<(const inf_int& lhs, const inf_int& rhs);
-   friend bool operator>=(const inf_int& lhs, const inf_int& rhs);
-   friend bool operator<=(const inf_int& lhs, const inf_int& rhs);
+  friend bool operator==(const inf_int& lhs, const inf_int& rhs);
+  friend bool operator!=(const inf_int& lhs, const inf_int& rhs);
+  friend bool operator>(const inf_int& lhs, const inf_int& rhs);
+  friend bool operator<(const inf_int& lhs, const inf_int& rhs);
+  friend bool operator>=(const inf_int& lhs, const inf_int& rhs);
+  friend bool operator<=(const inf_int& lhs, const inf_int& rhs);
   //
   // // Arithmetic Operators
   friend inf_int operator+(const inf_int& lhs, const inf_int& rhs);
-   friend inf_int operator-(const inf_int& lhs, const inf_int& rhs);
-   friend inf_int operator*(const inf_int& lhs, const inf_int& rhs);
-   friend inf_int operator/(const inf_int& lhs, const inf_int& rhs);
-   friend inf_int operator%(const inf_int& lhs, const inf_int& rhs);
+  friend inf_int operator-(const inf_int& lhs, const inf_int& rhs);
+  friend inf_int operator*(const inf_int& lhs, const inf_int& rhs);
+  friend inf_int operator/(const inf_int& lhs, const inf_int& rhs);
+  friend inf_int operator%(const inf_int& lhs, const inf_int& rhs);
   //
   // // Compound Assignment Operators
   inf_int& operator+=(const inf_int& rhs);
-   inf_int& operator-=(const inf_int& rhs);
-   inf_int& operator*=(const inf_int& rhs);
-   inf_int& operator/=(const inf_int& rhs);
+  inf_int& operator-=(const inf_int& rhs);
+  inf_int& operator*=(const inf_int& rhs);
+  inf_int& operator/=(const inf_int& rhs);
 
   // // Increment/Decrement Operators
   inf_int& operator++();

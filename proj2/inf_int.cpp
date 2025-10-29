@@ -1,14 +1,6 @@
-#define _CRT_SECURE_NO_WARNINGS
-
 #include "inf_int.h"
 
-#include <math.h>
-
-#include <cmath>
-#include <stdexcept>
-
-//====== Constructors =====
-
+//===== Constructors =====
 // 기본 생성자
 inf_int::inf_int() {
   length = 1;
@@ -121,8 +113,7 @@ inf_int& inf_int::operator=(const inf_int& rhs) {
   return *this;
 }
 
-// ===== Stream Operators =====
-
+// ===== Stream operators =====
 // operator<< (출력)
 ostream& operator<<(ostream& out, const inf_int& num) {
   // 부호
@@ -136,7 +127,6 @@ ostream& operator<<(ostream& out, const inf_int& num) {
 
   return out;
 }
-
 // operator>> (입력)
 istream& operator>>(istream& in, inf_int& num) {
   string input;
@@ -171,134 +161,173 @@ istream& operator>>(istream& in, inf_int& num) {
 
   return in;
 }
-// ==== comparison ====
+
+// ===== Comparison =====
 // operator==
 bool operator==(const inf_int& lhs, const inf_int& rhs) {
+  // 자릿수가 다르면 바로 false
   if (lhs.length != rhs.length) return false;
+
+  // 부호가 다를 경우
   if (lhs.thesign != rhs.thesign) {
+    // 단, 양수 0과 음수 0은 동일한 값으로 간주 (예: +0 == -0)
     if (lhs.length == 1 && rhs.length == 1 && lhs.digits[0] == '0' &&
         rhs.digits[0] == '0')
       return true;  // case 0
     return false;
   }
+
+  // 각 자릿수를 비교
   for (int i = 0; i < lhs.length; i++) {
-    if (lhs.digits[i] != rhs.digits[i]) return false;
+    if (lhs.digits[i] != rhs.digits[i]) return false;  // 하나라도 다르면 false
   }
+
+  // 자릿수와 부호가 모두 동일하면 true
   return true;
 }
 // operator!=
 bool operator!=(const inf_int& lhs, const inf_int& rhs) {
   return !(lhs == rhs);
 }
-
 // operator>
 bool operator>(const inf_int& lhs, const inf_int& rhs) {
   return rhs < lhs;  // 반대로 비교
 }
-
 // operator<
-
 bool operator<(const inf_int& lhs, const inf_int& rhs) {
+  // 부호가 다를 경우: 음수가 항상 더 작음
   if (lhs.thesign != rhs.thesign) {
     return !lhs.thesign;  // 음수면 true
   }
 
+  // 둘 다 양수일 경우
   if (lhs.thesign) {
+    // 자릿수 비교: 자릿수가 더 작으면 값이 더 작음
     if (lhs.length != rhs.length) return lhs.length < rhs.length;
+
+    // 자릿수가 같을 경우, 높은 자리부터 한 자리씩 비교
     for (int i = lhs.length - 1; i >= 0; i--) {
       if (lhs.digits[i] != rhs.digits[i]) {
-        return lhs.digits[i] < rhs.digits[i];
+        return lhs.digits[i] < rhs.digits[i];  // 작은 숫자가 있으면 true
       }
     }
-    return false;
+    return false;  // 완전히 동일한 경우 false
   }
 
+  // 둘 다 음수일 경우 (부호는 같지만 크기 판단이 반대)
   if (lhs.length != rhs.length) return lhs.length > rhs.length;
   for (int i = lhs.length - 1; i >= 0; i--) {
     if (lhs.digits[i] != rhs.digits[i]) {
-      return lhs.digits[i] > rhs.digits[i];
+      return lhs.digits[i] > rhs.digits[i];  // 절댓값이 큰 쪽이 실제로 더 작음
     }
   }
-  return false;
+  return false;  // 완전히 동일한 경우 false
 }
-
 // operator>=
 bool operator>=(const inf_int& lhs, const inf_int& rhs) {
   return !(lhs < rhs);  // a < b가 아니면 a >= b
 }
-
 // operator<=
 bool operator<=(const inf_int& lhs, const inf_int& rhs) {
   return !(lhs > rhs);  // a > b가 아니면 a <= b
 }
+// abs_compare
+int inf_int::abs_compare(const inf_int& lhs, const inf_int& rhs) {
+  // 두 수의 자릿수를 비교 — 자릿수가 크면 절댓값이 더 큰 수
+  if (lhs.length > rhs.length) return 1;
+  if (lhs.length < rhs.length) return -1;
 
-// ==== unary arithmetic op ====
+  // 자릿수가 같은 경우, 가장 높은 자리부터 한 자리씩 비교
+  // digits는 역순 저장이므로 length-1부터 0까지 감소하면서 확인
+  for (int i = lhs.length - 1; i >= 0; i--) {
+    if (lhs.digits[i] > rhs.digits[i]) return 1;   // lhs 쪽 자리가 더 큼
+    if (lhs.digits[i] < rhs.digits[i]) return -1;  // rhs 쪽 자리가 더 큼
+  }
+
+  return 0;  // 모든 자릿수가 같으면 절댓값이 동일함
+}
+
+// ===== unary arithmetic op =====
 // operator-()
 inf_int inf_int::operator-() const {
   inf_int result = *this;
   result.thesign = !thesign;  // 부호 반전
   return result;
 }
-
 // operator+()
 inf_int inf_int::operator+() const {
   inf_int result = *this;
   return result;  // 부호 유지
 }
-// ===== addition =====
 
-// operator--()
-// operator--(int)
+// ===== Additive operations =====
+// operator+
+inf_int operator+(const inf_int& lhs, const inf_int& rhs) {
+  // 두 inf_int 객체(lhs, rhs)의 덧셈을 수행하는 연산자 오버로딩 함수
+  // 양수/음수 조합에 따라 일반 덧셈 또는 9의 보수 덧셈을 수행함
 
-inf_int operator+(const inf_int& a, const inf_int& b) {
-  // 🔹 Case 1: 둘 다 양수 → 일반 덧셈
-  if (a.thesign && b.thesign) {
-    unsigned int max_len = (a.length > b.length) ? a.length : b.length;
-    char* temp = new char[max_len + 2];
+  // 둘 다 음수인 경우 → 절댓값 덧셈 후 부호를 음수로 설정
+  if (!lhs.thesign && !rhs.thesign) {
+    inf_int result;
+    result = inf_int::abs_add(lhs, rhs);
+    result.thesign = false;
+    return result;
+  }
+
+  // 둘 다 양수인 경우 일반 덧셈 수행
+  if (lhs.thesign && rhs.thesign) {
+    unsigned int max_len = (lhs.length > rhs.length) ? lhs.length : rhs.length;
+    char* temp = new char[max_len + 2];  // 결과 자릿수 + 캐리 대비 공간
     int carry = 0;
     unsigned int i;
 
+    // 각 자리의 합 계산
     for (i = 0; i < max_len; i++) {
-      int da = (i < a.length) ? a.digits[i] - '0' : 0;
-      int db = (i < b.length) ? b.digits[i] - '0' : 0;
+      int da = (i < lhs.length) ? lhs.digits[i] - '0' : 0;  // lhs 자리값
+      int db = (i < rhs.length) ? rhs.digits[i] - '0' : 0;  // rhs 자리값
       int sum = da + db + carry;
-      temp[i] = (sum % 10) + '0';
-      carry = sum / 10;
+      temp[i] = (sum % 10) + '0';  // 현재 자리 저장
+      carry = sum / 10;            // 올림값 저장
     }
+
+    // 마지막 캐리가 존재하면 추가
     if (carry) temp[i++] = carry + '0';
     temp[i] = '\0';
 
+    // 결과 inf_int 객체 생성
     inf_int result;
     delete[] result.digits;
     result.length = i;
     result.thesign = true;
     result.digits = new char[i + 1];
     strcpy(result.digits, temp);
+
+    // 임시 메모리 해제
     delete[] temp;
     return result;
   }
 
-  // 🔹 Case 2: 음수 포함 → 9의 보수 방식
-  unsigned int max_len = (a.length > b.length) ? a.length : b.length;
+  // 부호가 다른 경우 → 9의 보수 덧셈 방식 사용
+  unsigned int max_len = (lhs.length > rhs.length) ? lhs.length : rhs.length;
   char* temp = new char[max_len + 2];
   int carry = 0;
   unsigned int i;
 
-  // 1. a를 9의 보수로 변환 (필요시)
+  // a를 9의 보수로 변환 (음수인 경우에만)
   char* a_comp = new char[max_len];
   for (i = 0; i < max_len; i++) {
-    int da = (i < a.length) ? a.digits[i] - '0' : 0;
-    a_comp[i] = (!a.thesign ? (9 - da) : da) + '0';
+    int da = (i < lhs.length) ? lhs.digits[i] - '0' : 0;
+    a_comp[i] = (!lhs.thesign ? (9 - da) : da) + '0';
   }
 
-  // 2. b를 9의 보수로 변환 (필요시)
+  // b를 9의 보수로 변환 (음수인 경우에만)
   char* b_comp = new char[max_len];
   for (i = 0; i < max_len; i++) {
-    int db = (i < b.length) ? b.digits[i] - '0' : 0;
-    b_comp[i] = (!b.thesign ? (9 - db) : db) + '0';
+    int db = (i < rhs.length) ? rhs.digits[i] - '0' : 0;
+    b_comp[i] = (!rhs.thesign ? (9 - db) : db) + '0';
   }
 
-  // 3. 덧셈 수행
+  // 9의 보수 상태에서 덧셈 수행
   for (i = 0; i < max_len; i++) {
     int da = a_comp[i] - '0';
     int db = b_comp[i] - '0';
@@ -307,15 +336,17 @@ inf_int operator+(const inf_int& a, const inf_int& b) {
     carry = sum / 10;
   }
 
-  // 4. 결과 처리
+  // 결과 처리
   char* result_digits;
   bool result_sign;
   unsigned int result_len = max_len;
 
   if (carry != 0) {
-    // End-around carry 발생 → 양수
+    // End-around carry 발생 → 결과는 양수
     result_sign = true;
     carry = 1;
+
+    // end-around carry 1을 다시 더해줌
     for (i = 0; i < max_len; i++) {
       int sum = (temp[i] - '0') + carry;
       temp[i] = (sum % 10) + '0';
@@ -323,8 +354,10 @@ inf_int operator+(const inf_int& a, const inf_int& b) {
     }
     result_digits = temp;
   } else {
-    // 음수 결과: 9의 보수 복원
+    // 캐리가 없으면 → 음수 결과
     result_sign = false;
+
+    // 다시 9의 보수를 취해 음수 복원
     char* temp2 = new char[max_len + 1];
     for (i = 0; i < max_len; i++) {
       temp2[i] = (9 - (temp[i] - '0')) + '0';
@@ -333,12 +366,12 @@ inf_int operator+(const inf_int& a, const inf_int& b) {
     result_digits = temp2;
   }
 
-  // 5. 앞의 0 제거
+  // 불필요한 앞자리 '0' 제거
   while (result_len > 1 && result_digits[result_len - 1] == '0') {
     result_len--;
   }
 
-  // 6. 결과 생성
+  // 최종 결과 객체 생성
   inf_int result;
   delete[] result.digits;
   result.length = result_len;
@@ -357,74 +390,75 @@ inf_int operator+(const inf_int& a, const inf_int& b) {
 
   return result;
 }
-
-inf_int& inf_int::operator+=(const inf_int& n) {
-  *this = *this + n;
+// operator+=
+inf_int& inf_int::operator+=(const inf_int& rhs) {
+  *this = *this + rhs;
   return *this;
 }
-
+// operator++()
 inf_int& inf_int::operator++() {
-  inf_int A(1);
-  *this = *this + A;
+  *this = *this + inf_int(1);
   return *this;
 }
-
 // operator++(int)
 inf_int inf_int::operator++(int dummy) {
   inf_int result = *this;
   *this = *this + inf_int(1);
-  return result;  // a++
+  return result;
 }
+// operator-
+inf_int operator-(const inf_int& lhs, const inf_int& rhs) {
+  // rhs를 복사한 새로운 객체 생성
+  inf_int neg_rhs = rhs;
 
-inf_int operator-(const inf_int& a, const inf_int& b) {
-  inf_int neg_b = b;
-  neg_b.thesign = !b.thesign;
+  // 부호 반전 — rhs가 양수면 음수로, 음수면 양수로 변경
+  neg_rhs.thesign = !rhs.thesign;
 
-  return a + neg_b;
+  // lhs + (-rhs) 연산 수행
+  return lhs + neg_rhs;
 }
-
+// operator-=
 inf_int& inf_int::operator-=(const inf_int& rhs) {
   *this = *this - rhs;
   return *this;
 }
-
+// operator--()
 inf_int& inf_int::operator--() {
-  inf_int A(1);
-  *this = *this - A;
+  *this = *this - inf_int(1);
   return *this;
 }
-
 // operator--(int)
 inf_int inf_int::operator--(int dummy) {
   inf_int result = *this;
   *this = *this - inf_int(1);
   return result;
 }
+// abs_add
+inf_int inf_int::abs_add(const inf_int& lhs, const inf_int& rhs) {
+  // 전달받은 a, b를 복사하여 새로운 객체 A, B로 생성
+  inf_int A = lhs;
+  inf_int B = rhs;
 
-inf_int inf_int::abs_add(const inf_int& a, const inf_int& b) {
-  inf_int A = a;
-  inf_int B = b;
+  // 부호를 모두 양수(true)로 설정하여 절댓값 상태로 만듦
   A.thesign = true;
   B.thesign = true;
-  return A + B;
+
+  return A + B;  // 절댓값 상태에서 덧셈 수행 → |a| + |b| 계산
 }
-inf_int inf_int::abs_subtract(const inf_int& a, const inf_int& b) {
-  inf_int A = a;
-  inf_int B = b;
+// abs_subtract
+inf_int inf_int::abs_subtract(const inf_int& lhs, const inf_int& rhs) {
+  // 전달받은 lhs, rhs를 복사하여 새로운 객체 A, B로 생성
+  inf_int A = lhs;
+  inf_int B = rhs;
+
+  // 부호를 모두 양수(true)로 설정하여 절댓값 상태로 만듦
   A.thesign = true;
   B.thesign = true;
-  return A - B;
-}
-int inf_int::abs_compare(const inf_int& a, const inf_int& b) {
-  if (a.length > b.length) return 1;
-  if (a.length < b.length) return -1;
-  for (int i = a.length - 1; i >= 0; i--) {
-    if (a.digits[i] > b.digits[i]) return 1;
-    if (a.digits[i] < b.digits[i]) return -1;
-  }
-  return 0;
+
+  return A - B;  // 절댓값 상태에서 뺄셈 수행 → |lhs| - |rhs| 계산
 }
 
+// ===== Multiplicative operations =====
 // operator*
 inf_int operator*(const inf_int& lhs, const inf_int& rhs) {
   inf_int result;                           // return 할 객체 생성
@@ -465,13 +499,11 @@ inf_int operator*(const inf_int& lhs, const inf_int& rhs) {
 
   return result;
 }
-
 // operator*=
 inf_int& inf_int::operator*=(const inf_int& rhs) {
   *this = *this * rhs;
   return *this;
 }
-
 // operator/
 inf_int operator/(const inf_int& lhs, const inf_int& rhs) {
   if (rhs == inf_int(0)) {
@@ -526,12 +558,11 @@ inf_int operator/(const inf_int& lhs, const inf_int& rhs) {
 
   return result;
 }
-
+// operator/=
 inf_int& inf_int::operator/=(const inf_int& rhs) {
   *this = *this / rhs;
   return *this;
 }
-
 // operator%
 inf_int operator%(const inf_int& lhs, const inf_int& rhs) {
   if (rhs == inf_int(0)) {
