@@ -175,19 +175,15 @@ istream& operator>>(istream& in, inf_int& num) {
 // operator==
 bool operator==(const inf_int& lhs, const inf_int& rhs) {
   if (lhs.length != rhs.length) return false;
-  if (!(lhs == inf_int(0) && rhs == inf_int(0))) {
-    if (lhs.thesign != rhs.thesign) return false;
-=======
   if (lhs.thesign != rhs.thesign) {
-    if (lhs.length == 1 && rhs.length == 1
-      && lhs.digits[0] == '0' && rhs.digits[0] == '0') return true; // case 0
+    if (lhs.length == 1 && rhs.length == 1 && lhs.digits[0] == '0' &&
+        rhs.digits[0] == '0')
+      return true;  // case 0
     return false;
->>>>>>> 50935eb45c6d7352750f5aead4391d958f8508f7
   }
   for (int i = 0; i < lhs.length; i++) {
     if (lhs.digits[i] != rhs.digits[i]) return false;
   }
-
   return true;
 }
 // operator!=
