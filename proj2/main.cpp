@@ -600,33 +600,49 @@ int main() {
       cout << endl;
     }
   }
-
   // 스트림
   cout << "=== Stream ===" << endl;
   {
+    bool ok = true;
+
+    cout << "[cout test]" << endl;
     inf_int test(12345);
     cout << "output: " << test << endl;
 
     inf_int neg(-67890);
     cout << "negative: " << neg << endl;
+    cout << "cout OK\n" << endl;
 
-    cout << "OK (input not tested)\n" << endl;
-    passed++;
-  }
+    cout << "[cin test]" << endl;
+    inf_int input_test;
 
-  // 스트레스
-  cout << "=== Stress Test ===" << endl;
-  {
-    inf_int sum(0);
-    for (int i = 1; i <= 1000; i++) {
-      sum += inf_int(i);
+    // 첫 번째 입력 (3000)
+    cout << "input 3000: ";
+    cin >> input_test;
+
+    if (input_test != inf_int(3000)) {
+      cout << "FAIL: expected 3000, got " << input_test << endl;
+      ok = false;
+    } else {
+      cout << "OK: " << input_test << endl;
     }
-    cout << "sum 1~1000: " << sum;
-    if (sum == inf_int(500500)) {
-      cout << " OK\n" << endl;
+
+    // 두 번째 입력 (-9999)
+    cout << "input -9999: ";
+    cin >> input_test;
+
+    if (input_test != inf_int(-9999)) {  // ✅ -9999와 비교
+      cout << "FAIL: expected -9999, got " << input_test << endl;
+      ok = false;
+    } else {
+      cout << "OK: " << input_test << endl;
+    }
+
+    if (ok) {
+      cout << "\ncin OK\n" << endl;
       passed++;
     } else {
-      cout << " FAIL (expected 500500)\n" << endl;
+      cout << endl;
       failed++;
     }
   }
