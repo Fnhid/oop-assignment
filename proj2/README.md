@@ -30,7 +30,7 @@ make
 
 - [x] operator*
 - [x] main.cpp 테스트 프로그램 작성
-- [ ] 보고서 초안 작성
+- [x] 보고서 초안 작성
 
 #### 추가 구현
 - [X] operator>=, operator<=
